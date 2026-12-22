@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szlaczek</title>
+<meta name="description" content="Ręka przepisuje linijkę po linijce. Zawsze widzi tylko poprzednią.">
+<style>
+  :root { --papier: #f5f8f7; --linia: #bcd2e2; --margines: #d9707a; --atrament: #1f2b7b; --tekst: #2b3040; --lewy: 58px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--tekst); font: 17px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 28px; }
+  header { padding-left: var(--lewy); max-width: calc(var(--lewy) + 40em); }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; font-weight: normal; color: var(--atrament); }
+  p { margin: 0; }
+  canvas { display: block; width: 100%; margin: 14px 0 12px; touch-action: pan-y; cursor: crosshair; }
+  nav { padding-left: var(--lewy); display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; }
+  button, a { font: inherit; color: var(--atrament); background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+  button:hover, a:hover { text-decoration-thickness: 2px; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--margines); outline-offset: 3px; }
+  @media (max-width: 600px) { :root { --lewy: 34px; } main { padding: 16px 12px 20px; } body { font-size: 16px; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Szlaczek</h1>
+    <p>Ręka przepisuje linijkę po linijce. Zawsze widzi tylko poprzednią. Pierwszą możesz narysować sam, jedną kreską.</p>
+  </header>
+  <canvas id="kartka" role="img" aria-label="Kartka w linie. W pierwszym wierszu domy, świerki, koty i płoty narysowane jedną kreską. W każdym następnym ta sama linia przepisana z poprzedniej, coraz bardziej podobna do pisma."></canvas>
+  <nav>
+    <button id="dalej" type="button">Przewróć kartkę</button>
+    <button id="odnowa" type="button">Od nowa</button>
+    <a href="../../">Zeszyt</a>
+  </nav>
+</main>
+<script src="reka.js"></script>
+<script>
+const plotno = document.getElementById("kartka"), ekran = plotno.getContext("2d");
+// gotowe wiersze leżą na osobnej warstwie, żeby nie rysować ich w każdej klatce
+const warstwa = document.createElement("canvas"), tlo = warstwa.getContext("2d");
+let g = tlo, naTle = null;
+const spokojnie = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KOLOR = { linia: css("--linia"), margines: css("--margines"), atrament: css("--atrament") };
+const RZAD = 46, LEWY0 = parseInt(css("--lewy"));
+const szerokosc = plotno.clientWidth, W = szerokosc - LEWY0 - 14;
+const naglowek = document.querySelector("header").offsetHeight + 130;
+const ILE = Math.max(9, Math.min(18, Math.floor((innerHeight - naglowek) / RZAD)));
+const WYS = ILE * RZAD + 14;
+
+let wiersze = [], numer = 1, pisany = null, zegar = 0, szkic = null, skala = 1;
+
+function rozmiar() {
+  const d = Math.min(3, devicePixelRatio || 1);
+  skala = plotno.clientWidth / szerokosc;
+  plotno.style.height = WYS * skala + "px";
+  plotno.width = Math.round(plotno.clientWidth * d);
+  plotno.height = Math.round(WYS * skala * d);
+  warstwa.width = plotno.width; warstwa.height = plotno.height;
+  for (const w of [ekran, tlo]) w.setTransform(d * skala, 0, 0, d * skala, 0, 0);
+  naTle = null;
+  rysuj();
+}
+const dol = i => i * RZAD + 38;
+
+function kreska(p, i, ile) {
+  g.strokeStyle = KOLOR.atrament; g.lineCap = "round";
+  const n = Math.floor(ile * (p.length - 1)), y0 = dol(i);
+  // w dół dłoń naciska mocniej
+  for (let j = 1; j <= n; j++) {
+    const a = p[j - 1], b = p[j], dl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    g.lineWidth = 1.55 + 0.75 * Math.max(-0.6, (a[1] - b[1]) / dl);
+    g.beginPath(); g.moveTo(LEWY0 + a[0], y0 - a[1]); g.lineTo(LEWY0 + b[0], y0 - b[1]); g.stroke();
+  }
+}
+function rysujTlo() {
+  g = tlo;
+  g.clearRect(0, 0, szerokosc, WYS);
+  g.lineWidth = 1;
+  for (let i = 0; i < ILE; i++) {
+    g.strokeStyle = KOLOR.linia;
+    for (const [h, a] of [[0, 1], [13, .55], [27, .55]]) {
+      g.globalAlpha = a; g.beginPath();
+      g.moveTo(0, dol(i) - h + .5); g.lineTo(szerokosc, dol(i) - h + .5); g.stroke();
+    }
+  }
+  g.globalAlpha = 1;
+  g.strokeStyle = KOLOR.margines;
+  g.beginPath(); g.moveTo(LEWY0 - 11.5, 0); g.lineTo(LEWY0 - 11.5, WYS); g.stroke();
+  g.fillStyle = KOLOR.margines; g.font = "13px Georgia, serif"; g.textAlign = "right";
+  const ile = wiersze.length + (pisany ? 1 : 0);
+  for (let i = 0; i < ile; i++) g.fillText(numer + i, LEWY0 - 18, dol(i) - 2);
+  wiersze.forEach((w, i) => kreska(w, i, 1));
+}
+function rysuj() {
+  const stan = [numer, wiersze.length, !!pisany].join();
+  if (stan !== naTle || !wiersze.length) { rysujTlo(); naTle = stan; }
+  g = ekran;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, plotno.width, plotno.height); g.drawImage(warstwa, 0, 0); g.restore();
+  if (pisany) kreska(pisany.p, wiersze.length, pisany.t);
+  if (szkic) kreska(szkic, 0, 1);
+}
+
+function pisz(teraz) {
+  if (!pisany) {
+    if (wiersze.length >= ILE) return;
+    pisany = { p: Reka.przepisz(wiersze[wiersze.length - 1], W), t: 0, od: teraz };
+  }
+  pisany.t = Math.min(1, (teraz - pisany.od) / 1700);
+  if (pisany.t === 1) { wiersze.push(pisany.p); pisany = null; }
+  rysuj();
+  zegar = requestAnimationFrame(pisz);
+}
+function dokoncz() {
+  if (pisany) { wiersze.push(pisany.p); pisany = null; }
+  while (wiersze.length < ILE) wiersze.push(Reka.przepisz(wiersze[wiersze.length - 1], W));
+}
+function zacznij(pierwszy, od) {
+  cancelAnimationFrame(zegar);
+  numer = od; pisany = null; wiersze = [pierwszy]; naTle = null;
+  if (spokojnie) dokoncz();
+  rysuj();
+  if (!spokojnie) zegar = requestAnimationFrame(pisz);
+}
+
+document.getElementById("odnowa").onclick = () => zacznij(Reka.poczatek(W), 1);
+document.getElementById("dalej").onclick = () => {
+  // z zapisanej kartki zostaje tylko ostatni wiersz
+  dokoncz();
+  zacznij(wiersze[ILE - 1], numer + ILE - 1);
+};
+
+const gdzie = e => {
+  const r = plotno.getBoundingClientRect();
+  return [(e.clientX - r.left) / skala, (e.clientY - r.top) / skala];
+};
+const punkt = e => {
+  const [x, y] = gdzie(e);
+  return [Math.max(0, Math.min(W, x - LEWY0)), Math.max(-6, Math.min(36, dol(0) - y))];
+};
+// na telefonie palec w pierwszym wierszu rysuje, niżej przewija stronę
+plotno.addEventListener("touchstart", e => {
+  if (gdzie(e.touches[0])[1] < RZAD + 4) e.preventDefault();
+}, { passive: false });
+plotno.addEventListener("pointerdown", e => {
+  if (gdzie(e)[1] > RZAD + 4) return;
+  cancelAnimationFrame(zegar);
+  plotno.setPointerCapture(e.pointerId);
+  numer = 1; wiersze = []; pisany = null; szkic = [punkt(e)]; rysuj();
+});
+plotno.addEventListener("pointermove", e => {
+  if (!szkic) return;
+  const p = punkt(e), o = szkic[szkic.length - 1];
+  if (Math.hypot(p[0] - o[0], p[1] - o[1]) > 1.5) { szkic.push(p); rysuj(); }
+});
+function puszczone() {
+  if (!szkic) return;
+  const s = szkic; szkic = null;
+  const xs = s.map(p => p[0]), lewo = Math.min(...xs), szer = Math.max(...xs) - lewo;
+  if (szer < 12) return zacznij(Reka.poczatek(W), 1);
+  // krótki wzór powtarza się do końca linijki, jak to szlaczek
+  const razy = Math.max(1, Math.round(W / (szer + 6))), krok = W / razy, wiersz = [];
+  const sc = Math.min(krok / szer, 1.25);
+  for (let i = 0; i < razy; i++) for (const p of s) wiersz.push([i * krok + (p[0] - lewo) * sc, p[1]]);
+  zacznij(wiersz, 1);
+}
+plotno.addEventListener("pointerup", puszczone);
+plotno.addEventListener("pointercancel", puszczone);
+
+addEventListener("resize", rozmiar);
+rozmiar();
+zacznij(Reka.poczatek(W), 1);
+</script>
+</body>
+</html>
