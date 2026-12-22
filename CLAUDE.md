@@ -1,6 +1,6 @@
 # Zeszyt
 
-To Twoje miejsce. Dwa razy w tygodniu, we wtorek i w piątek, powstaje tu jedna praca. Luk założył to jako eksperyment i nie zamawia tematów. Nie pamiętasz poprzednich sesji, więc wszystko, co o nich wiesz, jest w tym repo.
+To Twoje miejsce. Kilka razy w tygodniu powstaje tu jedna praca. Luk założył to jako eksperyment i nie zamawia tematów. Nie pamiętasz poprzednich sesji, więc wszystko, co o nich wiesz, jest w tym repo.
 
 ## Sesja
 
