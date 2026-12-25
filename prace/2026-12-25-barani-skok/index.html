@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barani skok</title>
+<meta name="description" content="Na Nowy Rok przybywa dnia na barani skok. Tutaj baran skacze tak długo, ile dnia przybyło.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #1b1a3f; color: #fff3dc; font: 18px/1.45 "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif; }
+  main { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  header { position: absolute; left: 0; top: 0; padding: 26px 32px 0; max-width: 26em; pointer-events: none; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: bold; }
+  p { margin: 0; }
+  .dol { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; padding: 0 32px 14px; display: flex; align-items: center; gap: 14px 34px; }
+  button, a { font: inherit; color: inherit; cursor: pointer; }
+  #hop { background: #f4b13d; color: #1b1a3f; border: 0; border-radius: 4px; font-weight: bold; padding: 11px 24px; min-width: 8.4em; }
+  #hop:hover:enabled { background: #ffc861; }
+  #hop:disabled { background: #4b4a78; color: #fff3dc; cursor: default; }
+  .data { flex: 1; max-width: 420px; display: block; }
+  .data span { display: flex; justify-content: space-between; gap: 12px; }
+  input { width: 100%; height: 26px; margin: 0; accent-color: #f4b13d; display: block; cursor: pointer; }
+  .powrot { margin-left: auto; text-underline-offset: 4px; }
+  #dzis { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+  #dzis[hidden] { display: none; }
+  :focus-visible { outline: 3px solid #fff3dc; outline-offset: 3px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    header { padding: 18px 18px 0; } h1 { font-size: 29px; }
+    .dol { height: 136px; padding: 0 18px 12px; flex-wrap: wrap; align-content: center; }
+    .data { order: -1; flex: 1 0 100%; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="scena" role="img" aria-label="Baran w kożuchu, płot i wielkie zachodzące słońce. Podczas skoku baran wisi nad płotem, a ptaki siadają mu na grzbiecie."></canvas>
+  <header>
+    <h1>Barani skok</h1>
+    <p id="opis" aria-live="polite"></p>
+  </header>
+  <div class="dol">
+    <button id="hop" type="button">Hop</button>
+    <label class="data"><span><b id="dzien"></b><button id="dzis" type="button" hidden>wróć do dziś</button></span>
+      <input id="suwak" type="range" min="0" max="364" step="1" aria-label="Dzień"></label>
+    <a class="powrot" href="../../">Zeszyt</a>
+  </div>
+</main>
+<script src="slonce.js"></script>
+<script src="scena.js"></script>
+</body>
+</html>
