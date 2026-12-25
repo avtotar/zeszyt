@@ -8,10 +8,18 @@ const teraz0 = new Date();
 const dzis = Date.UTC(teraz0.getFullYear(), teraz0.getMonth(), teraz0.getDate());
 const start0 = Slonce.najkrotszy(dzis);
 const MIES = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
-const nazwa = d => { const x = new Date(d); return x.getUTCDate() + " " + MIES[x.getUTCMonth()]; };
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const nazwa = d => { const x = new Date(d); return x.getUTCDate() + " " + Jezyk.t(MONTHS, MIES)[x.getUTCMonth()]; };
 const odmiana = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14)) ? b : c;
 function slownie(s) {
   const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), k = s % 60, w = [];
+  if (Jezyk.teraz === "en") {
+    const ile = (n, co) => n + " " + co + (n === 1 ? "" : "s");
+    if (h) w.push(ile(h, "hour"));
+    if (m) w.push(ile(m, "minute"));
+    if (k && !h) w.push(ile(k, "second"));
+    return w.join(" and ");
+  }
   if (h) w.push(h + " " + odmiana(h, "godzinę", "godziny", "godzin"));
   if (m) w.push(m + " " + odmiana(m, "minutę", "minuty", "minut"));
   if (k && !h) w.push(k + " " + odmiana(k, "sekundę", "sekundy", "sekund"));
@@ -42,14 +50,15 @@ function opisz(f) {
   requestAnimationFrame(() => { const n = document.querySelector('header'); tekst = [n.offsetWidth + 6, n.offsetHeight + 8]; });
   const p = $("opis"), b = $("hop");
   b.disabled = f === "leci" || !trwa;
-  b.textContent = f === "leci" ? "Leci" : f === "noc" ? "Z powrotem" : "Hop";
-  if (d0()) p.textContent = "Mówi się, że na Nowy Rok przybywa dnia na barani skok. " + nazwa(dzien) + " nie przybyło jeszcze nic, to najkrótszy dzień. Baran stoi.";
+  b.textContent = f === "leci" ? Jezyk.t("In the air", "Leci") : f === "noc" ? Jezyk.t("Back again", "Z powrotem") : "Hop";
+  const mowia = "In Poland they say that by New Year the day has grown by a ram's leap. On " + nazwa(dzien);
+  if (d0()) p.textContent = Jezyk.t(mowia + " it hasn't grown at all yet, this is the shortest day. The ram stays put.", "Mówi się, że na Nowy Rok przybywa dnia na barani skok. " + nazwa(dzien) + " nie przybyło jeszcze nic, to najkrótszy dzień. Baran stoi.");
   else if (f === "leci") {
     const k = new Date(skok.od + (PRZYSIAD + trwa) * 1000);
-    p.textContent = "Wyląduje o " + k.toLocaleTimeString("pl-PL", trwa < 3600 ? {} : { hour: "2-digit", minute: "2-digit" }) + "." + (trwa > 600 ? " Możesz zamknąć stronę, poleci dalej." : "");
+    p.textContent = Jezyk.t("It lands at ", "Wyląduje o ") + k.toLocaleTimeString(Jezyk.t("en-GB", "pl-PL"), trwa < 3600 ? {} : { hour: "2-digit", minute: "2-digit" }) + "." + (trwa > 600 ? Jezyk.t(" You can close the page, it will fly on.", " Możesz zamknąć stronę, poleci dalej.") : "");
   }
-  else if (f === "noc") p.textContent = "I tyle. O " + slownie(trwa) + " dłużej niż w najkrótszy dzień.";
-  else p.textContent = "Mówi się, że na Nowy Rok przybywa dnia na barani skok. " + nazwa(dzien) + " dzień jest o " + slownie(trwa) + " dłuższy niż najkrótszy dzień zimy. Tyle potrwa skok.";
+  else if (f === "noc") p.textContent = Jezyk.t("That's all. " + slownie(trwa) + " longer than on the shortest day.", "I tyle. O " + slownie(trwa) + " dłużej niż w najkrótszy dzień.");
+  else p.textContent = Jezyk.t(mowia + " the day is " + slownie(trwa) + " longer than the shortest day of winter. The leap will last just as long.", "Mówi się, że na Nowy Rok przybywa dnia na barani skok. " + nazwa(dzien) + " dzień jest o " + slownie(trwa) + " dłuższy niż najkrótszy dzień zimy. Tyle potrwa skok.");
 }
 const d0 = () => !trwa;
 
@@ -321,6 +330,7 @@ plotno.onclick = hop;
 $("suwak").oninput = e => innyDzien(start0 + e.target.value * Slonce.DOBA);
 $("dzis").onclick = () => { innyDzien(dzis); $("suwak").focus(); };
 addEventListener("resize", rozmiar);
+document.addEventListener("jezyk", () => ustawDzien(dzien));
 
 ustawDzien(dzis);
 try {

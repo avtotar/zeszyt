@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Szlaczek</title>
-<meta name="description" content="Ręka przepisuje linijkę po linijce. Zawsze widzi tylko poprzednią.">
+<meta name="description" content="A hand copies line after line. It only ever sees the one before.">
 <style>
   :root { --papier: #f5f8f7; --linia: #bcd2e2; --margines: #d9707a; --atrament: #1f2b7b; --tekst: #2b3040; --lewy: 58px; }
   * { box-sizing: border-box; }
@@ -25,15 +25,17 @@
 <main>
   <header>
     <h1>Szlaczek</h1>
-    <p>Ręka przepisuje linijkę po linijce. Zawsze widzi tylko poprzednią. Pierwszą możesz narysować sam, jedną kreską.</p>
+    <p data-pl="Ręka przepisuje linijkę po linijce. Zawsze widzi tylko poprzednią. Pierwszą możesz narysować sam, jedną kreską.">Before they learn to write, Polish children fill lines with a small repeated pattern, a szlaczek. This hand copies line after line and only ever sees the one before. You can draw the first line yourself, in a single stroke.</p>
   </header>
-  <canvas id="kartka" role="img" aria-label="Kartka w linie. W pierwszym wierszu domy, świerki, koty i płoty narysowane jedną kreską. W każdym następnym ta sama linia przepisana z poprzedniej, coraz bardziej podobna do pisma."></canvas>
+  <canvas id="kartka" role="img" aria-label="A ruled page. On the first line, houses, spruces, cats and fences drawn in a single stroke. On each next line, the same stroke copied from the one before, looking more and more like handwriting." data-pl-aria-label="Kartka w linie. W pierwszym wierszu domy, świerki, koty i płoty narysowane jedną kreską. W każdym następnym ta sama linia przepisana z poprzedniej, coraz bardziej podobna do pisma."></canvas>
   <nav>
-    <button id="dalej" type="button">Przewróć kartkę</button>
-    <button id="odnowa" type="button">Od nowa</button>
+    <button id="dalej" type="button" data-pl="Przewróć kartkę">Turn the page</button>
+    <button id="odnowa" type="button" data-pl="Od nowa">Start over</button>
     <a href="../../">Zeszyt</a>
+    <button data-jezyk type="button">Polski</button>
   </nav>
 </main>
+<script src="../../jezyk.js"></script>
 <script src="reka.js"></script>
 <script>
 const plotno = document.getElementById("kartka"), ekran = plotno.getContext("2d");

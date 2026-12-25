@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barani skok</title>
-<meta name="description" content="Na Nowy Rok przybywa dnia na barani skok. Tutaj baran skacze tak długo, ile dnia przybyło.">
+<title data-pl="Barani skok">A Ram's Leap</title>
+<meta name="description" content="In Poland they say that by New Year the day has grown by a ram's leap. This ram leaps for exactly as long as the day has grown.">
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -23,6 +23,7 @@
   .data span { display: flex; justify-content: space-between; gap: 12px; }
   input { width: 100%; height: 26px; margin: 0; accent-color: #f4b13d; display: block; cursor: pointer; }
   .powrot { margin-left: auto; text-underline-offset: 4px; }
+  .jezyk { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
   #dzis { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
   #dzis[hidden] { display: none; }
   :focus-visible { outline: 3px solid #fff3dc; outline-offset: 3px; }
@@ -36,18 +37,20 @@
 </head>
 <body>
 <main>
-  <canvas id="scena" role="img" aria-label="Baran w kożuchu, płot i wielkie zachodzące słońce. Podczas skoku baran wisi nad płotem, a ptaki siadają mu na grzbiecie."></canvas>
+  <canvas id="scena" role="img" aria-label="A woolly ram, a fence and a huge setting sun. During the leap the ram hangs over the fence and birds settle on its back." data-pl-aria-label="Baran w kożuchu, płot i wielkie zachodzące słońce. Podczas skoku baran wisi nad płotem, a ptaki siadają mu na grzbiecie."></canvas>
   <header>
-    <h1>Barani skok</h1>
+    <h1 data-pl="Barani skok">A Ram's Leap</h1>
     <p id="opis" aria-live="polite"></p>
   </header>
   <div class="dol">
     <button id="hop" type="button">Hop</button>
-    <label class="data"><span><b id="dzien"></b><button id="dzis" type="button" hidden>wróć do dziś</button></span>
-      <input id="suwak" type="range" min="0" max="364" step="1" aria-label="Dzień"></label>
+    <label class="data"><span><b id="dzien"></b><button id="dzis" type="button" hidden data-pl="wróć do dziś">back to today</button></span>
+      <input id="suwak" type="range" min="0" max="364" step="1" aria-label="Day" data-pl-aria-label="Dzień"></label>
     <a class="powrot" href="../../">Zeszyt</a>
+    <button class="jezyk" data-jezyk type="button">Polski</button>
   </div>
 </main>
+<script src="../../jezyk.js"></script>
 <script src="slonce.js"></script>
 <script src="scena.js"></script>
 </body>
