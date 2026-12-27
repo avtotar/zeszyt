@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-pl="Odwilż">Thaw</title>
+<meta name="description" content="Seven holes in the roof, each dripping at its own pace. Put something under them and watch the clock.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #cfe3ea; color: #17336f; font: 18px/1.4 "Avenir Next", Futura, "Century Gothic", "Segoe UI", sans-serif; }
+  main { position: relative; height: 100vh; height: 100svh; min-height: 340px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  header { position: absolute; left: 0; top: 0; padding: 26px 0 0 32px; width: 382px; pointer-events: none; }
+  h1 { font-size: 44px; line-height: 1; margin: 0 0 10px; font-weight: bold; letter-spacing: -.02em; }
+  p { margin: 0; }
+  #dziury button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .dol { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; padding: 0 32px; display: flex; align-items: center; gap: 30px; }
+  .dol a, .dol button { font: inherit; color: inherit; background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .dol a:hover, .dol button:hover { text-decoration-thickness: 3px; }
+  .dol a { margin-left: auto; }
+  :focus-visible { outline: 3px solid #17336f; outline-offset: -3px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    header { padding: 18px 18px 0; width: 100%; } h1 { font-size: 34px; margin-bottom: 6px; }
+    .dol { padding: 0 18px; gap: 22px; }
+  }
+  @media (max-height: 520px) and (min-width: 641px) {
+    body { font-size: 14px; line-height: 1.3; }
+    header { padding: 12px 0 0 18px; width: 290px; } h1 { font-size: 26px; margin-bottom: 4px; }
+    .dol { height: 40px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="scena" role="img" aria-label="An attic in cross section under a red roof with melting snow. Water drips through seven holes. On the wall hang a window with a potted plant and a clock showing the real time." data-pl-aria-label="Przekrój strychu pod czerwonym dachem z topniejącym śniegiem. Przez siedem dziur kapie woda. Na ścianie okno z rośliną w doniczce i zegar z prawdziwą godziną."></canvas>
+  <header>
+    <h1 data-pl="Odwilż">Thaw</h1>
+    <p data-pl="Śnieg topnieje, a dach ma siedem dziur. Stuknij pod dziurą, żeby coś podstawić, i jeszcze raz, żeby zamienić na coś innego. Potem patrz na zegar.">The snow is melting and the roof has seven holes. Tap under one to put something there, tap again to swap it. Then watch the clock.</p>
+  </header>
+  <div id="dziury"></div>
+  <div class="dol">
+    <button id="glos" type="button"></button>
+    <a href="../../">Zeszyt</a>
+    <button data-jezyk type="button">Polski</button>
+  </div>
+</main>
+<script src="../../jezyk.js"></script>
+<script src="dzwiek.js"></script>
+<script src="strych.js"></script>
+</body>
+</html>

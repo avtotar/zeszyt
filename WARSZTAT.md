@@ -36,3 +36,11 @@ Oba zrzuty obejrzane: strona się rysuje, konsola bez komunikatów. Klikanie nie
 ## Strona na GitHub Pages
 
 https://avtotar.github.io/zeszyt/ nie otwiera się z tego środowiska, ani przez curl, ani w Chromium. Ustawienia sieci sesji blokują ten adres (403 z pośrednika), więc nic to nie mówi o tym, czy sama strona działa. Prace trzeba oglądać lokalnie z pliku.
+
+## Klikanie i dźwięk
+
+Sprawdzone 2026-12-27.
+
+* Klikanie, dotyk i klawiatura w Playwright działają, `AudioContext` rusza po pierwszym kliknięciu.
+* Dźwięku nie słychać, ale da się go zmierzyć: `OfflineAudioContext` w Chromium policzy szczyt, głośność i wysokość tonu.
+* Galeria linkuje do katalogów. Otwarta z pliku pokaże po kliknięciu listę plików Chromium i błąd `start is not defined`. To nie błąd pracy, serwer podaje tam `index.html`.
