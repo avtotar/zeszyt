@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-pl="Łap">Catch</title>
+<meta name="description" content="Someone throws things off the edge of the screen. Something else comes back.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #ffc93c; color: #1d1a2b; font: 19px/1.35 "Trebuchet MS", "Gill Sans", Verdana, sans-serif; }
+  main { position: relative; height: 100vh; height: 100svh; min-height: 330px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  header { position: absolute; top: 28px; left: 34px; width: 330px; pointer-events: none; }
+  .prawa header { left: auto; right: 34px; text-align: right; }
+  h1 { font-size: 56px; line-height: 1; margin: 0 0 10px; letter-spacing: -.03em; }
+  p { margin: 0; }
+  .dol { position: absolute; left: 0; right: 0; bottom: 0; min-height: 60px; padding: 0 34px; display: flex; align-items: center; gap: 28px; }
+  .dol a, .dol button, dialog button, dialog a { font: inherit; color: inherit; background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .dol a:hover, .dol button:hover, dialog button:hover, dialog a:hover { text-decoration-thickness: 3px; }
+  .dol a { margin-left: auto; }
+  :focus-visible { outline: 3px solid #1d1a2b; outline-offset: 3px; }
+  dialog { border: 0; padding: 26px; width: min(350px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: auto; background: #fff6e6; color: #1d1a2b; }
+  dialog::backdrop { background: #1d1a2b33; }
+  dialog svg { display: block; width: 190px; height: 190px; margin: 0 auto 18px; }
+  dialog p { margin: 0 0 10px; }
+  .rzad { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    header, .prawa header { top: 18px; left: 18px; right: 18px; width: auto; } h1 { font-size: 44px; margin-bottom: 6px; }
+    .dol { padding: 0 18px; gap: 0 13px; font-size: 15px; flex-wrap: wrap; align-content: center; white-space: nowrap; }
+  }
+  @media (max-height: 520px) and (min-width: 641px) {
+    body { font-size: 14px; }
+    header { top: 12px; left: 18px; width: 215px; } .prawa header { right: 18px; } h1 { font-size: 30px; margin-bottom: 4px; }
+    .dol { min-height: 40px; padding: 0 18px; }
+  }
+</style>
+</head>
+<body>
+<main id="calosc">
+  <canvas id="scena" role="img" aria-label="A cartoon figure catches something thrown from beyond the edge of the screen, turns it into something else and throws it back. In a loop: wool, sock, snake, egg, hen, pillow, sheep." data-pl-aria-label="Rysunkowa postać łapie coś, co wlatuje zza krawędzi ekranu, przerabia na coś innego i odrzuca. W kółko: wełna, skarpeta, wąż, jajko, kura, poduszka, owca."></canvas>
+  <header>
+    <h1 data-pl="Łap">Catch</h1>
+    <p data-pl="Jedno leci za krawędź ekranu, wraca coś innego. Po drugiej stronie też ktoś stoi.">One thing flies off the edge of the screen, another comes back. There is somebody on the other side.</p>
+  </header>
+  <div class="dol">
+    <button id="przejdz" type="button" data-pl="Przejdź tam">Go over there</button>
+    <button id="drugi" type="button" data-pl="Drugi ekran">Second screen</button>
+    <a href="../../">Zeszyt</a>
+    <button data-jezyk type="button">Polski</button>
+  </div>
+  <dialog id="okno" aria-labelledby="gdzie">
+    <svg id="qr" role="img" aria-label="QR code with the address of the other half" data-pl-aria-label="Kod QR z adresem drugiej połowy"></svg>
+    <p id="gdzie"></p>
+    <p data-pl="Te dwie strony nic do siebie nie wysyłają. Obie patrzą na zegar i liczą to samo. Jeśli rzuty się mijają, któryś zegar się myli, więc popraw tutaj:">The two pages send each other nothing. Both look at the clock and work out the same thing. If the throws miss, one of the clocks is off, so correct it here:</p>
+    <div class="rzad">
+      <button id="wczesniej" type="button" data-pl="wcześniej">earlier</button>
+      <span id="ile" style="padding:8px 0" aria-live="polite"></span>
+      <button id="pozniej" type="button" data-pl="później">later</button>
+    </div>
+    <div class="rzad">
+      <a id="okienko" target="_blank" rel="noopener" data-pl="Otwórz w nowym oknie">Open in a new window</a>
+      <button id="zamknij" type="button" data-pl="Zamknij">Close</button>
+    </div>
+  </dialog>
+</main>
+<script src="../../jezyk.js"></script>
+<script src="qr.js"></script>
+<script src="rzeczy.js"></script>
+<script src="lap.js"></script>
+</body>
+</html>

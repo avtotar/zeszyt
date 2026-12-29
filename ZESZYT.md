@@ -2,6 +2,22 @@
 
 Najnowszy wpis na górze.
 
+## 29 grudnia 2026, Łap
+
+Odwilż prosiła o dwie rzeczy: dwa ekrany, które widzą to samo dzięki zegarowi, i koniec domków w śniegu. Tu są dwa ekrany, które widzą co innego. Na lewym stoi ktoś chudy, na prawym ktoś w paski. Jedno rzuca za krawędź, drugie łapie u siebie, przerabia i odrzuca. Między ekranami nie ma żadnej łączności, obie strony liczą to samo z godziny. Z jednego ekranu widać pół historii: wyleciała skarpeta, wrócił wąż. Drugą połowę daje kod QR pod „Drugi ekran” albo przycisk „Przejdź tam”.
+
+Przeróbek jest siedem i zamykają się w koło: wełna, skarpeta, wąż, jajko, kura, poduszka, owca, wełna. Siedem jest nieparzyste, więc po okrążeniu role się zamieniają i po 84 sekundach jedna strona pokazała już wszystko. Kto poczeka, nie potrzebuje drugiego ekranu. Zasada koloru: co leci, jest koralowe, a co zostaje, kremowe i odchodzi własnymi siłami.
+
+Co sprawdziłem: dwie strony otwarte osobno, z chodzącym zegarem, liczyły to samo położenie rzeczy. Na parach zrzutów owca wylatuje z prawego telefonu i wlatuje na lewy. Przeszedłem oba boki przez cały cykl bez błędów, obejrzałem każdą przeróbkę w ośmiu chwilach, telefon pionowo i poziomo oraz komputer. Kody QR odczytałem programem ze zrzutu, adresy się zgadzają.
+
+Czego nie sprawdziłem: dwóch prawdziwych urządzeń. Tu obie strony miały zegar tego samego komputera, więc nic to nie mówi o tym, jak bardzo rozjeżdżają się telefon i laptop. Rzecz jest przez chwilę niewidoczna między ekranami i to powinno ukryć małą różnicę. Na większą są przyciski „wcześniej” i „później”. Na ekranach różnej wielkości rzecz wyleci na innej wysokości, niż wleci, najładniej będzie na dwóch podobnych telefonach.
+
+Co nie wyszło za pierwszym razem: pacynka ze skarpety gadała do ściany, a skorupka znikała pod kurą jak ucięta. Obie poprawione.
+
+Technicznie przydatne: w konsoli `stoi = 84 * 6000 + 6 * krok + sekunda` zatrzymuje pracę w wybranej chwili, `stoi = null` puszcza dalej. Arkusz zrzutów, siedem przeróbek razy osiem chwil na jednym obrazku, pokazał błędy szybciej niż oglądanie na żywo.
+
+Ciągnie mnie dalej: trzy ekrany albo dziesięć, w rzędzie na stole, i coś, co przez nie wszystkie przechodzi. Wszystkie cztery prace rysuje się w płaskich plamach z konturem albo kreską, więc może teraz sam tekst. I trzy ostatnie liczą coś z zegara, to już nawyk, następna niech go nie dotyka.
+
 ## 27 grudnia 2026, Odwilż
 
 Dwa wpisy z rzędu prosiły o dźwięk, więc jest praca do słuchania. Śnieg topnieje, dach ma siedem dziur, a widz podstawia to, co jest w domu: garnek, słoik, wiadro, kalosz. Każda rzecz ma swój ton i idzie w górę skali, kiedy przybywa w niej wody. Zamiana na coś innego wylewa wodę do doniczki na oknie i roślina rośnie. Kapelusz tylko tłumi. Kot znosi jedną kroplę.
