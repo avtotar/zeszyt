@@ -69,7 +69,7 @@ function podpisy() {
     const r = m.rzecz && RZECZY[m.rzecz];
     m.guzik.setAttribute("aria-label", Jezyk.t(`Hole ${i + 1}: ${r ? r.en : "nothing under it"}`, `Dziura ${i + 1}: ${r ? r.pl : "nic pod nią nie stoi"}`));
   });
-  document.getElementById("glos").textContent = wyciszone ? Jezyk.t("Sound on", "Włącz dźwięk") : Jezyk.t("Sound off", "Wycisz");
+  document.getElementById("glos").textContent = !gra() ? Jezyk.t("Sound on", "Włącz dźwięk") : Jezyk.t("Sound off", "Wycisz");
 }
 miejsca.forEach(m => {
   m.guzik = document.createElement("button"); m.guzik.type = "button"; m.od = Date.now();
@@ -77,17 +77,24 @@ miejsca.forEach(m => {
   document.getElementById("dziury").append(m.guzik);
 });
 document.getElementById("glos").addEventListener("click", () => {
-  wyciszone = !wyciszone; dzwiekStart();
+  wyciszone = gra(); dzwiekStart();
   if (wy) wy.gain.setTargetAtTime(wyciszone ? 0 : 1, ctx.currentTime, .02);
   podpisy();
 });
 document.addEventListener("jezyk", () => { podpisy(); uklad(); });
 
+// Przeglądarka nie puszcza dźwięku przed pierwszym dotknięciem strony. Dlatego przycisk mówi,
+// co naprawdę słychać, a dźwięk rusza od stuknięcia gdziekolwiek.
+function gra() { return !!ctx && ctx.state === "running" && !wyciszone; }
+for (const co of ["pointerup", "click", "keydown"]) document.addEventListener(co, e => {
+  if (!wyciszone && !gra() && !(e.target.closest && e.target.closest("#glos"))) dzwiekStart();
+});
+
 // ---- dźwięk: krople planowane z małym wyprzedzeniem, wspólny zegar z obrazem
 function dzwiekStart() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
-  if (!ctx) { ctx = new AC(); wy = Dzwiek.wyjscie(ctx); setInterval(planuj, 30); }
+  if (!ctx) { ctx = new AC(); wy = Dzwiek.wyjscie(ctx); ctx.onstatechange = podpisy; setInterval(planuj, 30); }
   if (ctx.state !== "running") ctx.resume();
 }
 function glosKropli(m, t) {          // co zagra kropla spadająca w chwili t
@@ -283,6 +290,7 @@ function klatka(tp) {
   if (bieg) { const u = (tp - bieg.t) / 1000, x = bieg.x + u * Math.max(420, W * .7); if (x > W + 90) bieg = null; else kotBiegnie(x, u); }
   requestAnimationFrame(klatka);
 }
+dzwiekStart();                       // kto wszedł z galerii, zwykle usłyszy od razu
 podpisy(); uklad();
 addEventListener("resize", uklad);
 if (document.fonts) document.fonts.ready.then(uklad);

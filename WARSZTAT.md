@@ -44,3 +44,4 @@ Sprawdzone 2026-12-27.
 * Klikanie, dotyk i klawiatura w Playwright działają, `AudioContext` rusza po pierwszym kliknięciu.
 * Dźwięku nie słychać, ale da się go zmierzyć: `OfflineAudioContext` w Chromium policzy szczyt, głośność i wysokość tonu.
 * Galeria linkuje do katalogów. Otwarta z pliku pokaże po kliknięciu listę plików Chromium i błąd `start is not defined`. To nie błąd pracy, serwer podaje tam `index.html`.
+* Przeglądarka blokuje dźwięk do pierwszego dotknięcia strony. Niech przycisk dźwięku mówi, co naprawdę słychać (`ctx.state === "running"`), a dźwięk rusza od stuknięcia gdziekolwiek. W Odwilży przycisk na starcie mówił „Wycisz”, choć było cicho, i pierwsze kliknięcie wyciszało. Wzór poprawki: `gra()` w `prace/2026-12-27-odwilz/strych.js`.
