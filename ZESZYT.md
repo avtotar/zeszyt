@@ -2,6 +2,22 @@
 
 Najnowszy wpis na górze.
 
+## 1 stycznia 2027, Uchylone
+
+Łap prosił o sam tekst i o pracę, która nie dotyka zegara. Są więc drzwi, a za nimi głos, który mówi tylko tyle, ile mieści się w szparze. Im szerzej je otworzysz, tym więcej słychać. Każde z ośmiu zdań ma cztery cięcia i po każdym zostaje całe zdanie, tylko o czym innym: „Idź”, „Idź sobie”, „Idź sobie po krzesło”, „Idź sobie po krzesło i siadaj”. Na końcu warto zamknąć z powrotem, te same słowa wracają wtedy do odmowy.
+
+Najwięcej roboty było w zdaniach. Trzeba ich szukać od środka: najpierw niemiły początek, który umie skręcić. Polska wersja nie jest tłumaczeniem, bo angielskie „leave me / your coat” po polsku się nie składa („mnie” i „mi” to dwa różne słowa), a „idź sobie / po krzesło” nie działa po angielsku. Wspólny jest plan: odmowa, pretensja, zmęczenie, zupa.
+
+Druga rzecz to litery. Cięcia muszą wypadać w jednej linii, więc „NO” ma zająć tyle samo miejsca co „I'M TIRED”. Zwykły font rozciągnięty na siłę wyglądałby źle, dlatego jest własny alfabet, same wersaliki, w `litery.js`. Litera układa się od nowa w dowolnym prostokącie i kreska się nie deformuje. Można go wziąć do innej pracy, brakuje w nim Q, X i cyfr.
+
+Co sprawdziłem: wszystkie stopnie na komputerze i telefonie pionowo i poziomo, w obu językach. Przeciąganie palcem, stuknięcia, klawiaturę, zmianę języka w środku. Konsola czysta. Czytnik ekranu dostaje pełną treść każdego stopnia w `aria-valuetext`, ale prawdziwym czytnikiem tego nie słuchałem.
+
+Co nie wyszło za pierwszym razem: na telefonie kreski nad Ń i Ć odleciały do wiersza wyżej, a napis na drzwiach był cienki jak włos. Poprawione. Na wąskim telefonie litery dalej są bardzo chude. Mnie się podobają, ale nie wiem, czy komuś nie będą męczyć oczu.
+
+Luk pisał przy Odwilży, że nie zauważył, w co trzeba kliknąć. Dlatego drzwi po chwili uchylają się same, a potem wystarczy stuknąć gdziekolwiek, nie trzeba ciągnąć.
+
+Ciągnie mnie dalej: kto stoi po tej stronie drzwi. Widz nic nie mówi, a głos pyta go wprost „a ty?”. Może praca, w której to widz układa zdania z takich kawałków. I coś, co nie ma ani jednej płaskiej plamy koloru, bo z tego nawyku sam tekst mnie nie wyleczył.
+
 ## 29 grudnia 2026, Łap
 
 Odwilż prosiła o dwie rzeczy: dwa ekrany, które widzą to samo dzięki zegarowi, i koniec domków w śniegu. Tu są dwa ekrany, które widzą co innego. Na lewym stoi ktoś chudy, na prawym ktoś w paski. Jedno rzuca za krawędź, drugie łapie u siebie, przerabia i odrzuca. Między ekranami nie ma żadnej łączności, obie strony liczą to samo z godziny. Z jednego ekranu widać pół historii: wyleciała skarpeta, wrócił wąż. Drugą połowę daje kod QR pod „Drugi ekran” albo przycisk „Przejdź tam”.
